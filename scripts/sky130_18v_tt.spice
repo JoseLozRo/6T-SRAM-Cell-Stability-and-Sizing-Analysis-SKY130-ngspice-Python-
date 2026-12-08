@@ -1,0 +1,15 @@
+* SKY130 1.8V NMOS/PMOS, typical corner (trimmed from sky130.lib.spice + all.spice)
+* NOTE: edit the .include paths below to point at your local copy of
+*       skywater-pdk-libs-sky130_fd_pr. Do not commit the model files themselves.
+.include "C:/Users/Jose/Desktop/sky130_models/skywater-pdk-libs-sky130_fd_pr-main/cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.corner.spice"
+.include "C:/Users/Jose/Desktop/sky130_models/skywater-pdk-libs-sky130_fd_pr-main/cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.corner.spice"
+.include "C:/Users/Jose/Desktop/sky130_models/skywater-pdk-libs-sky130_fd_pr-main/cells/nfet_01v8/sky130_fd_pr__nfet_01v8__mismatch.corner.spice"
+.include "C:/Users/Jose/Desktop/sky130_models/skywater-pdk-libs-sky130_fd_pr-main/cells/pfet_01v8/sky130_fd_pr__pfet_01v8__mismatch.corner.spice"
+
+.option scale=1.0u
+.include "C:/Users/Jose/Desktop/sky130_models/skywater-pdk-libs-sky130_fd_pr-main/models/parameters/lod.spice"
+.param
++ lv_dlc_rotweak = .00e-9
++ sky130_fd_pr__nfet_01v8__dlc_rotweak = lv_dlc_rotweak
++ sky130_fd_pr__pfet_01v8__dlc_rotweak = lv_dlc_rotweak
+.include "C:/Users/Jose/Desktop/sky130_models/skywater-pdk-libs-sky130_fd_pr-main/models/head.spice"

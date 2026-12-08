@@ -1,0 +1,34 @@
+# SKY130 PDK and model files (get them from SkyWater's repo instead)
+skywater-pdk*/
+sky130_models/
+*.lib
+*.pm3
+
+# generated corner includes (corners.py recreates them)
+sky130_18v_ss.spice
+sky130_18v_ff.spice
+sky130_18v_sf.spice
+sky130_18v_fs.spice
+
+# temporary run files
+mc_*
+sz_*
+corner_half_*
+corner_write_*
+chk_*
+*.log
+*.raw
+
+# standalone inverter plot, not part of this study
+plot_vtc.py
+vtc_sky130.png
+
+# python
+__pycache__/
+*.pyc
+
+# editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

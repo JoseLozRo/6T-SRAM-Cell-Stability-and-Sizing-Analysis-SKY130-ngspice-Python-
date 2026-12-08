@@ -1,0 +1,30 @@
+* 6T SRAM half-cell: hold and read VTC, SKY130 tt
+.include "sky130_18v_tt.spice"
+
+.param VDD=1.8
+.param L=0.15
+.param WPU=0.42
+.param WPD=0.84
+.param WAC=0.42
+
+Vdd vdd 0 {VDD}
+Vin in 0 0
+Vbl bl 0 {VDD}
+Vwl wl 0 0
+
+XMpu out in vdd vdd sky130_fd_pr__pfet_01v8 w={WPU} l={L}
+XMpd out in 0 0 sky130_fd_pr__nfet_01v8 w={WPD} l={L}
+XMac bl wl out 0 sky130_fd_pr__nfet_01v8 w={WAC} l={L}
+
+.dc Vin 0 {VDD} 0.005
+
+.control
+alter vwl dc = 0
+run
+wrdata snm_hold.txt v(out)
+alter vwl dc = 1.8
+run
+wrdata snm_read.txt v(out)
+quit
+.endc
+.end

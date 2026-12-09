@@ -70,20 +70,12 @@ I also ran a 1.0 / 0.5 design (`graphs/montecarlo_*_pd1.0_ac0.5.png`). It gives 
 
 ## What the cell is
 
-```
-         VDD            VDD
-          |              |
-        PU_L           PU_R        PU = pull-up PMOS
-          |--- Q    QB ---|
-        PD_L           PD_R        PD = pull-down NMOS
-          |              |
-         GND            GND
-   BL --AC_L--- Q    QB ---AC_R-- BLB      AC = access NMOS, gated by WL
-```
+![6T SRAM cell schematic](graphs/sram_6t_schematic.png)
 
-- **Read stability** depends on the ratio beta = WPD / WAC: the pull-down must hold the low node down against the bitline.
-- **Write ability** depends on gamma = WPU / WAC: the access transistor must overpower the pull-up to flip the cell.
+*Schematic of the 6T cell: two cross-coupled inverters (M1/M3 and M2/M4) store the bit, and two access transistors (M5, M6), gated by the wordline WL, connect the storage nodes Q and QB to the bitlines BL and BLB.*
 
+- **Read stability** depends on the ratio beta = WPD / WAC: ...
+- **Write ability** depends on gamma = WPU / WAC: ...
 ## Method
 
 | Measurement | How it is done |
